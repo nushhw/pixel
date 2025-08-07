@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pixel Art Generator (Singapore Flag Style)</title>
+<style>
+  body {
+    font-family: monospace;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(30, 20px);
+    grid-auto-rows: 20px;
+    gap: 1px;
+    margin-bottom: 20px;
+  }
+  .cell {
+    width: 20px;
+    height: 20px;
+    background-color: white;
+    border: 1px solid #ccc;
+    cursor: pointer;
+  }
+  #output {
+    white-space: pre;
+    text-align: left;
+  }
+</style>
+</head>
+<body>
+<h2>Singapore Flag Pixel Art Editor (Click to Toggle Color)</h2>
+<div class="grid" id="grid"></div>
+<button onclick="generateArray()">Generate Array</button>
+<pre id="output"></pre>
+
+<script>
+const rows = 20; // preview size
+const cols = 30;
+const colors = ['w', 'r'];
+const colorValues = {'w': 'white', 'r': 'red'};
+let gridData = Array.from({ length: rows }, () => Array(cols).fill('w'));
+
+const grid = document.getElementById('grid');
+
+for (let y = 0; y < rows; y++) {
+  for (let x = 0; x < cols; x++) {
+    const cell = document.createElement('div');
+    cell.className = 'cell';
+    cell.dataset.x = x;
+    cell.dataset.y = y;
+    cell.dataset.color = 'w';
+    cell.addEventListener('click', () => {
+      let current = cell.dataset.color;
+      let next = colors[(colors.indexOf(current) + 1) % colors.length];
+      cell.style.backgroundColor = colorValues[next];
+      cell.dataset.color = next;
+      gridData[y][x] = next;
+    });
+    grid.appendChild(cell);
+  }
+}
+
+function generateArray() {
+  const output = document.getElementById('output');
+  let text = 'pixel_art = [\n';
+  for (let row of gridData) {
+    text += '    [' + row.map(c => `'${c}'`).join(', ') + '],\n';
+  }
+  text += ']';
+  output.textContent = text;
+}
+</script>
+</body>
+</html>
